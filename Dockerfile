@@ -3,7 +3,8 @@ WORKDIR /src
 COPY gradle gradle
 COPY gradlew settings.gradle.kts build.gradle.kts gradle.properties ./
 COPY src src
-RUN ./gradlew --no-daemon installDist
+ARG VERSION=dev
+RUN ./gradlew --no-daemon -Pversion=$VERSION installDist
 
 FROM eclipse-temurin:25-jre-alpine
 RUN apk add --no-cache git

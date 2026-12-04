@@ -38,7 +38,7 @@ class PuzzlerCli : CliktCommand(name = "puzzler") {
     private val defaultBranch by option("--default-branch").default("main")
 
     init {
-        versionOption(names = setOf("--version"), version = "puzzler 0.1.0", message = { it })
+        versionOption(names = setOf("--version"), version = "puzzler ${javaClass.`package`.implementationVersion ?: "dev"}", message = { it })
     }
 
     override fun run() {

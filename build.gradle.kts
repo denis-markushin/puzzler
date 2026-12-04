@@ -4,8 +4,6 @@ plugins {
     application
 }
 
-group = "io.github.denis-markushin"
-
 dependencies {
     implementation(libs.clikt)
     implementation(libs.jackson.yaml)
@@ -22,6 +20,10 @@ application {
     applicationName = "puzzler"
     mainClass = "io.github.denismarkushin.puzzler.PuzzlerCliKt"
     applicationDefaultJvmArgs = listOf("--enable-native-access=ALL-UNNAMED")
+}
+
+tasks.jar {
+    manifest.attributes("Implementation-Version" to project.version)
 }
 
 tasks.withType<Test> {
