@@ -18,6 +18,6 @@ jobs:
       - run: ./gradlew build
       - run: ./gradlew installDist
       - run: ./build/install/puzzler/bin/puzzler --version
-      - run: docker build -t puzzler:ci .
+      - run: docker build --build-arg VERSION=0.0.0-ci -t puzzler:ci .
       - run: docker run --rm --entrypoint git puzzler:ci --version
-      - run: docker run --rm puzzler:ci --version
+      - run: test "$(docker run --rm puzzler:ci --version 2>&1)" = "puzzler 0.0.0-ci"
