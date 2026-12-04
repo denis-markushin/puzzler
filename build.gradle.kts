@@ -21,6 +21,7 @@ dependencies {
 application {
     applicationName = "puzzler"
     mainClass = "io.github.denismarkushin.puzzler.PuzzlerCliKt"
+    applicationDefaultJvmArgs = listOf("--enable-native-access=ALL-UNNAMED")
 }
 
 tasks.withType<Test> {
