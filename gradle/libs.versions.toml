@@ -1,6 +1,6 @@
 [versions]
 gradle = "9.1.0"
-dema-plugins = "2.0.0"
+dema-plugins = "3.0.0"
 clikt = "5.0.3"
 jackson = "2.18.2"
 kotlin-logging = "7.0.5"
