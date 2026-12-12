@@ -1,5 +1,9 @@
 # CI recipes
 
+- [GitHub Actions](#github-actions)
+- [GitLab CI](#gitlab-ci)
+- [Jenkins (declarative pipeline)](#jenkins-declarative-pipeline)
+
 `puzzler` needs two things from CI: the branch name (to decide whether the full create/close cycle
 is allowed) and, ideally, the commit sha (used in ticket bodies via `repo.permalink`). It reads
 these automatically from well-known CI environment variables — `GITHUB_REF_NAME`/`GITHUB_SHA` on
@@ -26,6 +30,9 @@ on:
 jobs:
   puzzles:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
     steps:
       - uses: actions/checkout@v4
       - run: |
@@ -45,8 +52,9 @@ create tickets there. The `pull_request` conditional keeps that intent explicit 
 
 ```yaml
 puzzles:
-  image: ghcr.io/denis-markushin/puzzler:1
-  entrypoint: [""]
+  image:
+    name: ghcr.io/denis-markushin/puzzler:1
+    entrypoint: [""]
   script:
     - |
       if [ "$CI_PIPELINE_SOURCE" = "merge_request_event" ]; then
@@ -61,7 +69,7 @@ puzzles:
 
 `CI_COMMIT_REF_NAME` and `CI_COMMIT_SHA` are picked up automatically; `PUZZLER_TOKEN` (or whatever
 name `.puzzler.yml` references) must still be defined as a masked/protected CI/CD variable. The
-image's own entrypoint is the `puzzler` binary, so it's overridden with `entrypoint: [""]` to let
+image's own entrypoint is the `puzzler` binary, so it's overridden under `image` to let
 `script:` decide dry-run vs. full run.
 
 For the full worked example of this pairing — GitLab CI with a Jira Server tracker, including the
